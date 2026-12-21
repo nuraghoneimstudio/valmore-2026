@@ -439,3 +439,14 @@ h1 span:after{content:"";position:absolute;left:.025em;right:0;bottom:-.04em;hei
   #stage #right{right:0}
   #jump:not([hidden]){margin:4px auto 0}
 }
+
+/* Feather the game photo at its actual edges, including in letterboxed layouts. */
+.hero-pic img[src$="/12.jpg"]{
+  width:auto;height:auto;max-width:100%;max-height:100%;margin:auto;
+  --fade-x:linear-gradient(to right,transparent,#0003 3%,#000c 9%,black 14%,black 86%,#000c 91%,#0003 97%,transparent);
+  --fade-y:linear-gradient(to bottom,transparent,#0003 4%,#000c 12%,black 18%,black 82%,#000c 88%,#0003 96%,transparent);
+  -webkit-mask-image:var(--fade-x),var(--fade-y);
+  -webkit-mask-composite:source-in;
+  mask-image:var(--fade-x),var(--fade-y);
+  mask-composite:intersect;
+}
