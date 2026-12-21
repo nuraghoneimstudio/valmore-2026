@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#000000">
   <meta name="description" content="Explore the 2026 creative work by CMC Advertising for Valmore Holding across events, digital, print, workplace, signage and merchandise.">
   <meta property="og:title" content="Valmore Holding | 2026 Creative Showcase">
-  <meta property="og:description" content="A year of creative work by CMC Advertising. Browse 39 projects across six disciplines.">
+  <meta property="og:description" content="A year of creative work by CMC Advertising. Explore selected projects, from the first concept to production.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nuraghoneimstudio.github.io/valmore-2026/">
   <meta property="og:image" content="https://nuraghoneimstudio.github.io/valmore-2026/assets/work/15.jpg">
@@ -16,9 +16,9 @@
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="preload" href="assets/STIXTwoText.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" as="image" href="assets/work/15.jpg">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="projects.js" defer></script>
-  <script src="showcase.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="projects.js?v=4" defer></script>
+  <script src="showcase.js?v=4" defer></script>
 </head>
 <body>
 <a href="#gallery" class="skip">Skip to projects</a>
@@ -56,9 +56,9 @@
       <button id="heroOpen" aria-label="View featured project"></button>
       <div class="hero-bottom">
         <div class="kpis">
-          <button data-action="all"><strong id="pCount">39</strong><span>Projects</span></button>
-          <button data-action="files"><strong id="fCount">258</strong><span>Creative files</span></button>
-          <button data-action="categories"><strong id="cCount">6</strong><span>Categories</span></button>
+          <button data-action="all"><strong id="pCount">–</strong><span>Projects</span></button>
+          <button data-action="files"><strong id="fCount">–</strong><span>Previews</span></button>
+          <button data-action="categories"><strong id="cCount">–</strong><span>Categories</span></button>
         </div>
         <div class="feature-controls">
           <div class="feature-info">
@@ -92,6 +92,10 @@
     </div>
     <noscript>Please enable JavaScript to browse the projects.</noscript>
   </section>
+  <section class="shell support" aria-labelledby="support-title">
+<div><div class="eyebrow">Ongoing support</div><h2 id="support-title">Beyond the gallery</h2></div>
+<div><h3>Employee materials</h3><p>CMC refined staff portraits, prepared individual access cards and updated names and titles across bilingual business cards.</p><button class="text-link" data-open="access">View access card ↗</button></div>
+<div><h3>From layout to production</h3><p>Additional mockups, artwork checks and revisions helped teams review finishes and prepare files for production. These tasks are outside the totals below.</p><button class="text-link" data-open="envelopes">View envelopes ↗</button></div></section>
   <section id="numbers" aria-labelledby="volumeTitle">
     <div class="shell numbers-wrap">
       <div class="volume">
@@ -100,10 +104,10 @@
         <p id="story"></p>
         <p class="clarify" id="clarify"></p>
         <button class="text-link" id="countInfo" aria-expanded="false" aria-controls="method">How we counted</button>
-        <p id="method" hidden>Each project groups related work under one brief or theme. The file count includes artwork, pages, renders, language versions, revisions and one film. The gallery shows a selection for each project and omits private details.</p>
+        <p id="method" hidden>Each project appears once in one category. A preview is one image, page or film you can open. Language versions, mockups and on-site photos stay together under the same project. The totals cover this selection only.</p>
       </div>
       <div class="chart-wrap">
-        <div class="seg" role="group" aria-label="Measure by"><button data-measure="files" aria-pressed="true">Creative files</button><button data-measure="projects" aria-pressed="false">Projects</button></div>
+        <div class="seg" role="group" aria-label="Measure by"><button data-measure="files" aria-pressed="true">Previews</button><button data-measure="projects" aria-pressed="false">Projects</button></div>
         <div id="chart"></div>
         <p>Choose a category to see its projects.</p>
       </div>
@@ -131,7 +135,7 @@
       <button id="right" class="circle"><svg><use href="#next"/></svg></button>
       <span id="statusMessage" role="status"></span>
     </div>
-    <div class="view-details">
+    <div id="jump" hidden></div><div class="view-details">
       <div><div id="descriptor"></div><h2 id="projectTitle"></h2><p id="summary"></p></div>
       <div id="projectSwitch"><button id="backProject" class="tool" aria-label="Previous project"><svg><use href="#prev"/></svg></button><button id="forwardProject">Next project <svg><use href="#next"/></svg></button></div>
     </div>

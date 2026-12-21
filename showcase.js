@@ -2,9 +2,9 @@
 const $ = selector => document.querySelector(selector);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
 const icon = name => '<svg aria-hidden="true"><use href="#' + name + '"/></svg>';
-const urlFor = (i, type='work') => i === 90 ? 'assets/launch.mp4' : [5,6,82,84,86,88].includes(i) ? 'assets/work/' + i + '.svg' : 'assets/' + type + '/' + i + '.jpg';
+const urlFor = (i, type='work') => i === 90 ? 'assets/launch.mp4' : ['envelopes',5,6,82,84,86,88].includes(i) ? 'assets/work/' + i + '.svg' : 'assets/' + type + '/' + i + '.jpg';
 const countFiles = set => set.reduce((n,p) => n + p.files, 0);
-const fileLabel = n => n + (n === 1 ? ' file' : ' files');
+const fileLabel = n => n + (n === 1 ? ' preview' : ' previews');
 const pad = n => String(n).padStart(2,'0');
 const wrap = (i,n) => (i + n) % n;
 const pick = id => projects.find(p=>p.id === id);
@@ -14,8 +14,8 @@ const byCategory = c => c === 'All' ? projects : projects.filter(p=>p.category==
 const gallery = $('#gallery'), viewer = $('#viewer'), media = $('#media');
 let filter = 'All', layout='grid', matches=projects, pageSize=9, visible=pageSize;
 let selected, frame=0, timed=false, presenting=false, timer=null, zoom=false, comparing=false;
-let dx=0,dy=0,move=null, drag=false, messageTimer;
-const sequence = ['booth','iftar-2026','safety-spotter','glass-factory','iftar-2027'].map(pick);
+let move=null, drag=false, messageTimer;
+const sequence = ['booth','iftar-2026','safety-spotter','new-year','iftar-2027'].map(pick);
 let f=0;
 $('#pCount').textContent=projects.length;
 $('#fCount').textContent=allFiles;
@@ -65,14 +65,14 @@ swipe($('#heroOpen'),d=>feature(f+d));
 function scene(p,first){
   const paint=i=>'<img alt="" '+(first?'':'loading="lazy" ')+'decoding="async" src="'+urlFor(i,'tiles')+'">';
   const visuals=p.cover==='film' ? '<img alt="" src="assets/valmore.svg"><span class="video-title">Step Into<br>What’s Next.</span><span class="play-icon">'+icon('play')+'</span>' : p.pieces.map(paint).join('');
-  return '<span class="scene '+p.cover+'">'+visuals+'</span>';
+  return '<span class="scene '+(p.cover==='film'?'film':'gallery-art')+'">'+visuals+'</span>';
 }
 function card(p,idx){
   const btn=document.createElement('button');
-  btn.className='card';
+  btn.className='card';btn.dataset.project=p.id;
   btn.setAttribute('aria-label','View '+p.title+', '+p.category+', '+fileLabel(p.files));
   const video=p.cover==='film';
-  btn.innerHTML='<span class="tile">'+scene(p,idx<3)+'<span class="card-count" title="'+fileLabel(p.files)+'">'+icon(video?'play':'layer')+(video?'0:24':p.files)+'</span></span>'+
+  btn.innerHTML='<span class="tile">'+scene(p,idx<3)+'</span>'+
     '<span class="card-info"><span class="card-name">'+p.title+'</span><span class="category">'+p.category+'</span></span>'+
     '<span class="list-data">'+fileLabel(p.files)+'</span><span class="row-arrow">'+icon('next')+'</span>';
   btn.onclick=()=>show(p);
@@ -132,15 +132,16 @@ function graph(measure){
   $('#chart').replaceChildren();
   sorted.forEach(row=>{
     const b=document.createElement('button');
-    b.setAttribute('aria-label','See '+row.name+' projects, '+row[measure]+' '+measure);
+    b.setAttribute('aria-label','See '+row.name+' projects, '+row[measure]+' '+(measure==='files'?'previews':measure));
     b.innerHTML='<span>'+row.name+'</span><span class="track"><i style="width:0"></i></span><b>'+row[measure]+'</b>';
     b.onclick=()=>choose(row.name,true);
     $('#chart').append(b);
     requestAnimationFrame(()=>requestAnimationFrame(()=>b.querySelector('i').style.width=(row[measure]/sorted[0][measure]*100)+'%'));
   });
 }
-$('#story').textContent=allFiles+' creative files across '+projects.length+' projects. The financial results campaign alone spans '+pick('results').files+' social media files. The exhibition booth and two Iftar concepts add '+countFiles(byCategory('Events'))+' event renders.';
-$('#clarify').textContent='Explore '+allArt+' selected previews, including the new office launch film.';
+$('#story').textContent=projects.length+' selected projects across '+categories.length+' categories. The gallery includes '+allArt+' previews, from individual pages to installation photographs and a launch film.';
+$('#clarify').textContent='The exhibition booth counts as one project. Its renders and on-site photography appear together as '+pick('booth').art.length+' previews.';
+$$('[data-open]').forEach(b=>b.onclick=()=>show(pick(b.dataset.open)));
 $('#countInfo').onclick=()=>{
   $('#method').hidden=!$('#method').hidden;
   $('#countInfo').setAttribute('aria-expanded',!$('#method').hidden);
@@ -151,17 +152,25 @@ $$('[data-action]').forEach(btn=>btn.onclick=()=>{
   graph(btn.dataset.action==='files'?'files':'projects');
   $('#numbers').scrollIntoView();
 });
-graph('files');
+graph('projects');
 
 // A shared viewer supports browsing a filtered set or presenting the full year.
 function projectSet(){
   return !presenting && matches.includes(selected) ? matches : projects;
 }
 function setZoom(on){
-  zoom=on;dx=dy=0;
+  zoom=on;move=null;
+  const fitWidth=media.querySelector(':scope > img')?.getBoundingClientRect().width;
   media.classList.toggle('zoomed',zoom);
   const img=media.querySelector(':scope > img');
-  if(img)img.style.transform=on?'scale(2.25)':'';
+  if(img){
+    if(on){
+      const width=fitWidth;
+      const target=Math.max(width*1.8,Math.min(1000,media.clientWidth));
+      img.style.width=Math.min(target,img.src.endsWith('.svg')?Infinity:(img.naturalWidth||target))+'px';
+    }else img.style.width='';
+  }
+  media.scrollTo(0,0);
   $('#zoomBtn').innerHTML=icon(on?'unzoom':'zoom');
   $('#zoomBtn').setAttribute('aria-label',on?'Zoom out':'Zoom in');
   $('#zoomBtn').title=on?'Zoom out':'Zoom in';
@@ -170,23 +179,17 @@ function toggleZoom(){
   if(comparing||selected.cover==='film')return;
   pause();setZoom(!zoom);
 }
-function offset(img,x,y){
-  const mx=Math.max(0,(img.clientWidth*2.25-media.clientWidth)/2);
-  const my=Math.max(0,(img.clientHeight*2.25-media.clientHeight)/2);
-  dx=Math.min(mx,Math.max(-mx,x));dy=Math.min(my,Math.max(-my,y));
-  img.style.transform='translate('+dx+'px,'+dy+'px) scale(2.25)';
-}
 media.onpointerdown=e=>{
   drag=false;
-  if(!zoom||e.target.tagName!=='IMG')return;
-  move={x:e.clientX,y:e.clientY,dx,dy};
+  if(!zoom||e.pointerType!=='mouse'||e.target.tagName!=='IMG')return;
+  move={x:e.clientX,y:e.clientY,left:media.scrollLeft,top:media.scrollTop};
   e.target.setPointerCapture(e.pointerId);
 };
 media.onpointermove=e=>{
   if(!move||!zoom)return;
   const vx=e.clientX-move.x,vy=e.clientY-move.y;
   if(Math.abs(vx)+Math.abs(vy)>4)drag=true;
-  offset(e.target,move.dx+vx,move.dy+vy);
+  media.scrollTo(move.left-vx,move.top-vy);
 };
 media.onpointerup=media.onpointercancel=()=>{move=null};
 media.onclick=e=>{if(!drag&&e.target.tagName==='IMG')toggleZoom()};
@@ -199,7 +202,7 @@ function compareView(){
 }
 function thumbs(){
   const strip=$('.strip');
-  strip.hidden=selected.art.length===1||presenting;
+  strip.hidden=selected.art.length===1||presenting||selected.id==='guide';
   $('#thumbnails').replaceChildren();
   if(strip.hidden)return;
   selected.art.forEach((id,i)=>{
@@ -238,6 +241,21 @@ function drawFrame(){
     img.alt=selected.title+' — '+(selected.labels[frame]||'View '+(frame+1));
     img.src=urlFor(id); img.draggable=false;
     media.append(img);
+  }
+  media.classList.toggle('paper',!video&&!comparing);
+  const jump=$('#jump');
+  jump.replaceChildren();
+  jump.hidden=presenting||!['guide','booth'].includes(selected.id);
+  if(!jump.hidden){
+    const items=selected.id==='booth'?[['Designs',0],['On site',5]]:selected.art.map((_,i)=>[i+1,i]);
+    for(const [title,index] of items){
+      const b=document.createElement('button');
+      b.textContent=title;
+      b.setAttribute('aria-label',selected.id==='guide'?'Page '+title:title);
+      b.setAttribute('aria-pressed',selected.id==='guide'?index===frame:index===(frame<5?0:5));
+      b.onclick=()=>{frame=index;drawFrame();jump.children[items.findIndex(x=>x[1]===index)].focus({preventScroll:true})};
+      jump.append(b);
+    }
   }
   const noOthers=projectSet().length===1;
   $('#projectSwitch').hidden=presenting||noOthers;
@@ -338,6 +356,11 @@ viewer.onclose=()=>{
 };
 document.addEventListener('keydown',e=>{
   if(!viewer.open||e.target.matches('input,video')||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(zoom&&['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault();
+    media.scrollBy(({ArrowLeft:-100,ArrowRight:100})[e.key]||0,({ArrowDown:100,ArrowUp:-100})[e.key]||0);
+    return;
+  }
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();nextProject(e.key==='ArrowDown'?1:-1)}
 });

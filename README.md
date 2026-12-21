@@ -1,13 +1,13 @@
-# Valmore Holding · 2026 Creative Showcase
+# Valmore Holding • 2026 Creative Showcase
 
-[Open the interactive showcase](https://nuraghoneimstudio.github.io/valmore-2026/)
+[Open the showcase](https://nuraghoneimstudio.github.io/valmore-2026/)
 
-CMC Advertising’s 2026 portfolio for Valmore Holding brings together 39 projects across six categories. The 258 creative files include language versions, revisions, pages, renders and one film. The gallery contains 167 selected previews. The 2027 Iftar work is a design proposal prepared in 2026.
+CMC Advertising’s selected work for Valmore Holding. Run index.html directly or serve this directory with any static web server. No build step is required.
 
-Use the category filters or search to explore the gallery. Open a project to browse, zoom or copy its link. The glass factory project includes a comparison slider. **Present** cycles through the projects. Select **Explore** to leave the slideshow and view the current project in detail.
+Each projects.js entry belongs to one category. Preview counts come directly from the entries’ art arrays. A preview is a viewable image, page or film. No extra credit is assigned for alternative sizes, working files, portrait retouching, revisions or unlisted production work. The 2027 concepts were designed during 2026.
 
-## Publication
+Use the gallery, project search, presentation mode or category chart. Select Design or On site in the booth viewer. Select a page number in the Masarat guide. Click an image to zoom, then scroll or drag to read it.
 
-This static site uses relative asset URLs and runs directly from the repository root. There is no build step. Project descriptions and counts are in `projects.js`. Preview numbers identify curated assets. Personal details, connection credentials, unpublished results copy and internal documents are excluded from the public gallery.
+Publish only approved flattened previews. Keep original employee records, signatures, contact details, QR codes and credentials out of the repository.
 
-STIX Two Text is distributed under the [SIL Open Font License](assets/OFL.txt). Brand marks and artwork belong to their respective owners.
+STIX Two Text is distributed under the [SIL Open Font License](assets/OFL.txt). Marks and artwork belong to their respective owners.
