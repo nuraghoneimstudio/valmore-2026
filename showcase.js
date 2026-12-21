@@ -15,7 +15,7 @@ const gallery = $('#gallery'), viewer = $('#viewer'), media = $('#media');
 let filter = 'All', layout='grid', matches=projects, pageSize=9, visible=pageSize;
 let selected, frame=0, timed=false, presenting=false, timer=null, zoom=false, comparing=false;
 let move=null, drag=false, messageTimer;
-const sequence = ['booth','iftar-2026','safety-spotter','new-year','iftar-2027'].map(pick);
+const sequence = ['safety-spotter','iftar-2026','booth','new-year','iftar-2027'].map(pick);
 let f=0;
 $('#pCount').textContent=projects.length;
 $('#fCount').textContent=allFiles;
