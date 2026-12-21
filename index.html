@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Valmore Holding — 2026 Creative Showcase by CMC Advertising</title>
+  <meta name="theme-color" content="#101f30">
+  <meta name="description" content="Explore the 2026 creative work by CMC Advertising for Valmore Holding across events, digital, print, workplace, signage and merchandise.">
+  <meta property="og:title" content="Valmore Holding | 2026 Creative Showcase">
+  <meta property="og:description" content="A year of creative work by CMC Advertising. Browse 39 projects across six disciplines.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nuraghoneimstudio.github.io/valmore-2026/">
+  <meta property="og:image" content="https://nuraghoneimstudio.github.io/valmore-2026/assets/work/15.jpg">
+  <meta property="og:image:alt" content="Valmore Holding exhibition booth in a warmly lit hall">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" href="assets/STIXTwoText.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" as="image" href="assets/work/15.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script src="projects.js" defer></script>
+  <script src="showcase.js" defer></script>
+</head>
+<body>
+<a href="#gallery" class="skip">Skip to projects</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8v14.4c0 .9 1 1.4 1.8 1l12-7.2a1.17 1.17 0 0 0 0-2l-12-7.2c-.8-.4-1.8.1-1.8 1Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+  <symbol id="find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.1 5.1"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5" stroke-width="2"/></symbol>
+  <symbol id="layer" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.3 15.3 5.6 5.6M10 7v6M7 10h6"/></symbol>
+  <symbol id="unzoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.3 15.3 5.6 5.6M7 10h6"/></symbol>
+  <symbol id="compare" viewBox="0 0 24 24"><path d="M12 2v20M9 4H3v16h6m6 0h6V4h-6M6 12h2m8 0h2"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M10 14 14 10m-6.2.3 4-4a4.2 4.2 0 0 1 6 6l-2 2m.4-.6-4 4a4.2 4.2 0 1 1-6-6l2-2" transform="translate(-3 -3) scale(1.25)"/></symbol>
+  <symbol id="full" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+</svg>
+<main>
+  <section id="overview" aria-label="2026 overview">
+    <div class="hero-pic"><img src="assets/work/15.jpg" id="featureImage" alt="Valmore exhibition booth" fetchpriority="high"></div>
+    <div class="tint"></div>
+    <div class="shell hero-body">
+      <header>
+        <a class="brands" href="#overview" aria-label="Valmore Holding and CMC Advertising"><img class="valmore" src="assets/valmore.svg" alt="Valmore Holding"><span></span><img class="cmc" src="assets/cmc.png" alt="CMC Advertising"></a>
+        <nav aria-label="Primary"><a class="current" href="#overview">Overview</a><a href="#gallery">Projects</a><a href="#numbers">In numbers</a></nav>
+        <button class="present" id="present" aria-label="Present all projects"><svg><use href="#play"/></svg>Present</button>
+      </header>
+      <div class="headline">
+        <div class="eyebrow"><i></i>2026 Year in Review</div>
+        <h1>Creative<br>Showcase</h1>
+      </div>
+      <button id="heroOpen" aria-label="View featured project"></button>
+      <div class="hero-bottom">
+        <div class="kpis">
+          <button data-action="all"><strong id="pCount">39</strong><span>Projects</span></button>
+          <button data-action="files"><strong id="fCount">258</strong><span>Creative files</span></button>
+          <button data-action="categories"><strong id="cCount">6</strong><span>Categories</span></button>
+        </div>
+        <div class="feature-controls">
+          <div class="feature-info">
+            <button id="featureName">Exhibition booth</button>
+            <div class="pager"><b id="featureNum">01</b><div id="dots"></div><span id="featureTotal">05</span></div>
+          </div>
+          <button class="circle" id="prevFeature" aria-label="Previous featured project"><svg><use href="#prev"/></svg></button>
+          <button class="circle" id="nextFeature" aria-label="Next featured project"><svg><use href="#next"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="gallery" class="shell" aria-labelledby="galleryTitle">
+    <div class="gallery-header">
+      <h2 id="galleryTitle">Project gallery</h2>
+      <div class="toolbar">
+        <label class="search"><svg><use href="#find"/></svg><input type="search" autocomplete="off" id="search" aria-label="Search projects" placeholder="Search projects"></label>
+        <div class="seg" role="group" aria-label="Gallery layout">
+          <button data-layout="grid" aria-label="Grid view" aria-pressed="true" title="Grid view"><svg><use href="#grid"/></svg></button>
+          <button data-layout="list" aria-label="List view" aria-pressed="false" title="List view"><svg><use href="#list"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="filters" role="group" aria-label="Filter projects"></div>
+    <p id="results" class="visually-hidden" role="status"></p>
+    <div id="cards"></div>
+    <div id="empty" hidden><h3>No matching projects</h3><button class="ink" data-action="all">Clear filters</button></div>
+    <div class="gallery-foot">
+      <span id="range"></span>
+      <div><button id="more" class="ink">Show more projects</button><button id="showAll">View all</button></div>
+    </div>
+    <noscript>Please enable JavaScript to browse the projects.</noscript>
+  </section>
+  <section id="numbers" aria-labelledby="volumeTitle">
+    <div class="shell numbers-wrap">
+      <div class="volume">
+        <div class="eyebrow"><i></i>2026 in numbers</div>
+        <h2 id="volumeTitle">The work in detail</h2>
+        <p id="story"></p>
+        <p class="clarify" id="clarify"></p>
+        <button class="text-link" id="countInfo" aria-expanded="false" aria-controls="method">How we counted</button>
+        <p id="method" hidden>Each project groups related work under one brief or theme. The file count includes artwork, pages, renders, language versions, revisions and one film. The gallery shows a selection for each project and omits private details.</p>
+      </div>
+      <div class="chart-wrap">
+        <div class="seg" role="group" aria-label="Measure by"><button data-measure="files" aria-pressed="true">Creative files</button><button data-measure="projects" aria-pressed="false">Projects</button></div>
+        <div id="chart"></div>
+        <p>Choose a category to see its projects.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="shell"><div class="brands"><img class="valmore" src="assets/valmore.svg" alt="Valmore Holding"><span></span><img class="cmc" src="assets/cmc.png" alt="CMC Advertising"></div><small>2026 Creative Showcase</small><a href="#overview">Back to top <svg><use href="#up"/></svg></a></div></footer>
+<dialog id="viewer" aria-labelledby="projectTitle">
+  <div class="view-inside">
+    <div class="view-bar">
+      <div id="indexLabel"></div>
+      <div class="view-actions">
+        <button id="auto" class="tool" hidden aria-label="Pause slideshow"></button>
+        <button id="detailBtn" class="tool" hidden>Explore</button>
+        <button id="compareBtn" class="tool" aria-pressed="false" hidden title="Compare edits"><svg><use href="#compare"/></svg> Compare</button>
+        <button id="copyLink" class="tool" aria-label="Copy project link" title="Copy project link"><svg><use href="#link"/></svg></button>
+        <button id="zoomBtn" class="tool" aria-label="Zoom in"></button>
+        <button id="fullBtn" class="tool" aria-label="Full screen" title="Full screen"><svg><use href="#full"/></svg></button>
+        <button id="close" class="circle" aria-label="Close viewer" autofocus><svg><use href="#x"/></svg></button>
+      </div>
+    </div>
+    <div id="stage">
+      <div id="media"></div>
+      <button id="left" class="circle"><svg><use href="#prev"/></svg></button>
+      <button id="right" class="circle"><svg><use href="#next"/></svg></button>
+      <span id="statusMessage" role="status"></span>
+    </div>
+    <div class="view-details">
+      <div><div id="descriptor"></div><h2 id="projectTitle"></h2><p id="summary"></p></div>
+      <div id="projectSwitch"><button id="backProject" class="tool" aria-label="Previous project"><svg><use href="#prev"/></svg></button><button id="forwardProject">Next project <svg><use href="#next"/></svg></button></div>
+    </div>
+    <div class="strip" hidden><div id="thumbnails"></div></div>
+    <div id="showProgress" hidden></div>
+  </div>
+</dialog>
+</body>
+</html>
