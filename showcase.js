@@ -2,7 +2,7 @@
 const $ = selector => document.querySelector(selector);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
 const icon = name => '<svg aria-hidden="true"><use href="#' + name + '"/></svg>';
-const urlFor = (i, type='work') => i === 90 ? 'assets/launch.mp4' : ['envelopes',5,6,82,84,86,88].includes(i) ? 'assets/work/' + i + '.svg' : 'assets/' + type + '/' + i + '.jpg';
+const urlFor = (i, type='work') => i === 90 ? 'assets/launch.mp4' : ['envelopes',5,6,82,84,86,88].includes(i) ? 'assets/work/' + i + '.svg' : 'assets/' + type + '/' + i + '.jpg' + ([14,15,16,17,18,30,100,101,233,234].includes(i)?'?v=5':'');
 const countFiles = set => set.reduce((n,p) => n + p.files, 0);
 const fileLabel = n => n + (n === 1 ? ' preview' : ' previews');
 const pad = n => String(n).padStart(2,'0');

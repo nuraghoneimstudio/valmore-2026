@@ -412,3 +412,30 @@ h1 span:after{content:"";position:absolute;left:.025em;right:0;bottom:-.04em;hei
 #jump button{border-radius:50px;font-size:14px;padding:6px 12px;background:#282828;color:#eee}
 #jump button[aria-pressed=true]{background:white;color:#111}
 @media(max-width:680px){#jump button{font-size:12px;padding:6px 7px;min-width:23px}#jump:not([hidden]){gap:3px}.view-details p{font-size:13px}}
+
+/* Keep navigation clear of the artwork on narrow screens. */
+@media(max-width:760px){
+  #stage:has(#left:not([hidden])) #media{bottom:46px}
+  #stage #left,#stage #right{top:auto;bottom:2px;background:#252525;border:1px solid #555}
+  #stage #left{left:calc(50% - 48px)}
+  #stage #right{right:calc(50% - 48px)}
+  #stage:has(+ #jump:not([hidden])) #left{left:0}
+  #stage:has(+ #jump:not([hidden])) #right{right:0}
+  #jump:not([hidden]){margin: -39px auto 6px;max-width:calc(100% - 88px);z-index:3;position:relative}
+  #jump button{min-width:0;padding:6px 5px}
+  #jump button[aria-label="Designs"],#jump button[aria-label="On site"]{padding-inline:14px}
+}
+@media(max-width:410px){
+  #jump:not([hidden]){gap:1px}
+  #jump button{padding-inline:4px}
+}
+@media(max-width:340px){
+  #jump:not([hidden]){margin:3px auto 0;max-width:100%}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #stage:has(#left:not([hidden])) #media{inset:0 44px}
+  #stage #left,#stage #right{bottom:calc(50% - 18px)}
+  #stage #left{left:0}
+  #stage #right{right:0}
+  #jump:not([hidden]){margin:4px auto 0}
+}
